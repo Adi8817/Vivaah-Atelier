@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Animations & transitions
+   ========================================================================== */
+
+@keyframes heroProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scrollCue {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Hero: background cross-fade + slow zoom */
+.hero__slide { transition: opacity 1.8s ease; }
+.hero__slide img { transform: scale(1.09); transition: transform 8s cubic-bezier(.2, .6, .3, 1); }
+.hero.is-loaded .hero__slide.is-active img { transform: scale(1); }
+
+/* Hero: staggered text sequence (eyebrow → heading → description → CTAs) */
+.hero__text { transition: visibility 0s linear .5s; }
+.hero__text.is-active { transition: visibility 0s; }
+.hero__eyebrow, .hero__title, .hero__desc, .hero__ctas {
+  opacity: 0;
+  transition: opacity .4s ease, transform .5s ease;
+}
+.hero__eyebrow, .hero__desc, .hero__ctas { transform: translateY(16px); }
+.hero__title { transform: translateY(105%); }
+
+.hero.is-loaded .hero__text.is-active .hero__eyebrow,
+.hero.is-loaded .hero__text.is-active .hero__title,
+.hero.is-loaded .hero__text.is-active .hero__desc,
+.hero.is-loaded .hero__text.is-active .hero__ctas {
+  opacity: 1; transform: none;
+}
+.hero.is-loaded .hero__text.is-active .hero__eyebrow { transition: opacity .9s ease .5s,  transform 1.2s var(--ease) .5s; }
+.hero.is-loaded .hero__text.is-active .hero__title   { transition: opacity .9s ease .68s, transform 1.2s var(--ease) .68s; }
+.hero.is-loaded .hero__text.is-active .hero__desc    { transition: opacity .9s ease .98s, transform 1.2s var(--ease) .98s; }
+.hero.is-loaded .hero__text.is-active .hero__ctas    { transition: opacity .9s ease 1.2s, transform 1.2s var(--ease) 1.2s; }
+
+/* Hero: progress indicator */
+.hero__tab.is-active .hero__bar::after {
+  animation: heroProgress var(--hero-duration, 6000ms) linear forwards;
+  animation-play-state: paused;
+}
+.hero.is-loaded:not(.is-paused) .hero__tab.is-active .hero__bar::after { animation-play-state: running; }
+
+
+/* Scroll indicator */
+.scroll-cue__line::after { animation: scrollCue 2.4s ease-in-out infinite; }
+
+/* Reveal on scroll (class added by main.js only to off-screen elements) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s ease, transform 1.1s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .hero__tab.is-active .hero__bar::after { animation-duration: var(--hero-duration, 6000ms) !important; }
+}
