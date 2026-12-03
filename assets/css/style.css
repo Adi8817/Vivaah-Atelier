@@ -26,9 +26,9 @@
   --fs-h2: 44px;
   --fs-h3: 22px;
   --fs-body: 16px;
-  --fs-nav: 14px;
-  --fs-btn: 14px;
-  --fs-label: 12px;
+  --fs-nav: 16px;
+  --fs-btn: 16px;
+  --fs-label: 14px;
   --fs-hero: clamp(52px, 5.2vw, 76px);
   --fs-hero-desc: 18px;
   --fs-hero-label: 13px;
