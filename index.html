@@ -897,21 +897,36 @@
     </section>
 
     <!-- Enquiry -->
-    <section class="section section--soft enquire" id="enquire" data-screen-label="Enquiry">
+    <section class="section section--soft enquire enquire--refined" id="enquire" data-screen-label="Enquiry">
       <div class="container">
         <div class="row g-0 enquire__shell" data-reveal="">
           <div class="col-lg-5">
             <aside class="enquire__aside">
-              <img class="enquire__bg" src="assets/images/services/service-coordination.jpg" alt="" loading="lazy">
+              <span class="enq-frame enq-frame--light" aria-hidden="true"></span>
+              <img class="enquire__bg" src="assets/images/portfolio/white-floral-mandap.jpg" alt="" loading="lazy">
               <div class="enquire__aside-inner">
+                <div class="enq-aside__top">
+                <span class="enq-aside__arch" aria-hidden="true"></span>
+                <span class="enq-aside__monogram" aria-hidden="true">VA</span>
                 <p class="eyebrow eyebrow--light">Wedding Enquiry</p>
                 <h2 class="display display--light">Let's Begin Your <em>Wedding</em> Story.</h2>
                 <p class="enquire__lead">Share a few details and a planner will be in touch to arrange a private consultation, in person or by video call.</p>
+                <ul class="enq-aside__modes" aria-label="Consultation options">
+                  <li><i class="fa-regular fa-handshake" aria-hidden="true"></i>In person</li>
+                  <li><i class="fa-solid fa-video" aria-hidden="true"></i>Video call</li>
+                </ul>
+                </div>
+                <div class="enq-aside__journey">
+                <p class="enq-aside__kicker">What happens next</p>
                 <ol class="enquire__steps">
                   <li><span>01</span><div><strong>Share your details</strong>Tell us about your dates, destination and the functions you're planning.</div></li>
                   <li><span>02</span><div><strong>Private consultation</strong>Meet a planner in person or by video call to talk through your vision.</div></li>
                   <li><span>03</span><div><strong>Your tailored plan</strong>Receive a proposal shaped around your celebration.</div></li>
                 </ol>
+                </div>
+                <blockquote class="enq-aside__promise">
+                  <p>“One dedicated planner, from the first conversation to the final farewell.”</p>
+                </blockquote>
                 <ul class="contact-list">
                   <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919000000000">+91 90000 00000</a></li>
                   <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:hello@example.com">hello@example.com</a></li>
@@ -922,99 +937,132 @@
           </div>
           <div class="col-lg-7">
             <div class="enquire__card">
+              <span class="enq-frame" aria-hidden="true"></span>
               <div class="enquire__card-head">
-                <h3>Request a consultation</h3>
+                <div class="enq-head__title">
+                  <span class="enq-ornament" aria-hidden="true"><i></i></span>
+                  <h3>Request a consultation</h3>
+                </div>
                 <p>Fields marked <span class="req">*</span> are required.</p>
               </div>
               <form class="form row" id="enquiry-form" novalidate="">
             <p class="form__group col-12"><span>01</span>Your details</p>
             <label class="field col-md-6" for="f-name">
               <span>Full Name</span>
-              <input id="f-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required="">
+              <span class="enq-control">
+                <i class="enq-control__icon fa-regular fa-user" aria-hidden="true"></i>
+                <input id="f-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required="">
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <label class="field col-md-6" for="f-email">
               <span>Email Address</span>
-              <input id="f-email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required="">
+              <span class="enq-control">
+                <i class="enq-control__icon fa-regular fa-envelope" aria-hidden="true"></i>
+                <input id="f-email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required="">
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <label class="field col-12" for="f-phone">
               <span>Phone Number</span>
-              <input id="f-phone" name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel" required="">
+              <span class="enq-control">
+                <i class="enq-control__icon fa-solid fa-phone" aria-hidden="true"></i>
+                <input id="f-phone" name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel" required="">
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <p class="form__group col-12"><span>02</span>Your celebration</p>
             <label class="field col-md-6" for="f-date">
               <span>Wedding Date</span>
-              <input id="f-date" name="date" type="date" autocomplete="off" required="">
+              <span class="enq-control">
+                <i class="enq-control__icon fa-regular fa-calendar" aria-hidden="true"></i>
+                <input id="f-date" name="date" type="date" autocomplete="off" required="">
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <label class="field col-md-6" for="f-destination">
               <span>Wedding Destination</span>
-              <select id="f-destination" name="destination" required="">
-                <option value="">Select a destination</option>
-                <option value="Udaipur">Udaipur</option>
-                <option value="Jaipur">Jaipur</option>
-                <option value="Jodhpur">Jodhpur</option>
-                <option value="Goa">Goa</option>
-                <option value="Kerala">Kerala</option>
-                <option value="Jaisalmer">Jaisalmer</option>
-                <option value="Overseas">Overseas</option>
-                <option value="Not decided yet">Not decided yet</option>
-              </select>
+              <span class="enq-control">
+                <i class="enq-control__icon fa-solid fa-location-dot" aria-hidden="true"></i>
+                <select id="f-destination" name="destination" required="">
+                  <option value="">Select a destination</option>
+                  <option value="Udaipur">Udaipur</option>
+                  <option value="Jaipur">Jaipur</option>
+                  <option value="Jodhpur">Jodhpur</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Kerala">Kerala</option>
+                  <option value="Jaisalmer">Jaisalmer</option>
+                  <option value="Overseas">Overseas</option>
+                  <option value="Not decided yet">Not decided yet</option>
+                </select>
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <label class="field col-md-6" for="f-guests">
               <span>Expected Guest Count</span>
-              <select id="f-guests" name="guests" required="">
-                <option value="">Select guest count</option>
-                <option value="Under 100">Under 100</option>
-                <option value="100 – 250">100 – 250</option>
-                <option value="250 – 500">250 – 500</option>
-                <option value="500 – 1,000">500 – 1,000</option>
-                <option value="1,000+">1,000+</option>
-              </select>
+              <span class="enq-control">
+                <i class="enq-control__icon fa-solid fa-user-group" aria-hidden="true"></i>
+                <select id="f-guests" name="guests" required="">
+                  <option value="">Select guest count</option>
+                  <option value="Under 100">Under 100</option>
+                  <option value="100 – 250">100 – 250</option>
+                  <option value="250 – 500">250 – 500</option>
+                  <option value="500 – 1,000">500 – 1,000</option>
+                  <option value="1,000+">1,000+</option>
+                </select>
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <label class="field col-md-6" for="f-budget">
               <span>Estimated Budget</span>
-              <select id="f-budget" name="budget">
-                <option value="">Select a range</option>
-                <option value="Under ₹50 lakh">Under ₹50 lakh</option>
-                <option value="₹50 lakh – ₹1 crore">₹50 lakh – ₹1 crore</option>
-                <option value="₹1 – 3 crore">₹1 – 3 crore</option>
-                <option value="₹3 – 5 crore">₹3 – 5 crore</option>
-                <option value="₹5 crore+">₹5 crore+</option>
-                <option value="Prefer to discuss">Prefer to discuss</option>
-              </select>
+              <span class="enq-control">
+                <i class="enq-control__icon fa-solid fa-indian-rupee-sign" aria-hidden="true"></i>
+                <select id="f-budget" name="budget">
+                  <option value="">Select a range</option>
+                  <option value="Under ₹50 lakh">Under ₹50 lakh</option>
+                  <option value="₹50 lakh – ₹1 crore">₹50 lakh – ₹1 crore</option>
+                  <option value="₹1 – 3 crore">₹1 – 3 crore</option>
+                  <option value="₹3 – 5 crore">₹3 – 5 crore</option>
+                  <option value="₹5 crore+">₹5 crore+</option>
+                  <option value="Prefer to discuss">Prefer to discuss</option>
+                </select>
+              </span>
               <span class="field__error" role="alert"></span>
             </label>
             <p class="form__group col-12"><span>03</span>How we can help</p>
-            <fieldset class="chips-group col-12">
-              <legend>Wedding Services Required</legend>
-              <div class="chips">
-                <button class="chip" type="button" aria-pressed="false" data-service="planning">Full Planning</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="destination">Destination Management</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="decor">Décor &amp; Styling</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="events">Event Management</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="hospitality">Hospitality &amp; Logistics</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="entertainment">Entertainment</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="coordination">Coordination</button>
-                <button class="chip" type="button" aria-pressed="false" data-service="photography">Photography &amp; Film</button>
-              </div>
-            </fieldset>
+            <div class="field col-12 enq-ms-field">
+              <span id="f-services-label">Wedding Services Required</span>
+              <details class="enq-ms" data-enq-ms>
+                <summary class="enq-ms__trigger" aria-labelledby="f-services-label">
+                  <i class="enq-control__icon fa-regular fa-gem" aria-hidden="true"></i>
+                  <span class="enq-ms__value" data-enq-ms-value data-placeholder="Select one or more services">Select one or more services</span>
+                  <span class="enq-ms__count" data-enq-ms-count hidden></span>
+                </summary>
+                <div class="enq-ms__panel" role="group" aria-labelledby="f-services-label">
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="planning"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Full Planning</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="destination"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Destination Management</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="decor"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Décor &amp; Styling</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="events"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Event Management</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="hospitality"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Hospitality &amp; Logistics</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="entertainment"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Entertainment</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="coordination"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Coordination</span></label>
+                  <label class="enq-ms__opt"><input type="checkbox" name="services" value="photography"><span class="enq-ms__box" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="enq-ms__label">Photography &amp; Film</span></label>
+                  <div class="enq-ms__foot"><button type="button" class="enq-ms__clear" data-enq-ms-clear>Clear</button><button type="button" class="enq-ms__done" data-enq-ms-done>Done</button></div>
+                </div>
+              </details>
+            </div>
             <label class="field field--full col-12" for="f-details">
               <span>Additional Details</span>
               <textarea id="f-details" name="details" rows="4" placeholder="Events planned, traditions, venues you love…"></textarea>
             </label>
             <div class="form__foot col-12">
               <span class="form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i>Prototype form. Submissions are not sent.</span>
-              <button class="btn btn--primary" type="submit">Request a Consultation <i class="fa-solid fa-arrow-right-long"></i></button>
+              <button class="btn btn--primary enq-submit" type="submit">Request a Consultation <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></button>
             </div>
           </form>
 
               <div class="form-success" id="form-success" role="status" tabindex="-1" hidden="">
-            <span class="form-success__mark"><i class="fa-solid fa-check"></i></span>
+            <span class="form-success__mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
             <h3>Thank you, <span data-first-name="">there</span>.</h3>
             <p>Your enquiry has been captured in this prototype. In the live site, a planner would reply within the studio's stated response time.</p>
             <p class="notice">Prototype only: no data has been sent. Connect a form backend before launch.</p>

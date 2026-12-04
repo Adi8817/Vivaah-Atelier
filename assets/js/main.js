@@ -306,3 +306,65 @@
     });
   });
 })();
+
+
+
+
+/* ==========================================================================
+   Vivaah Atelier · Enquiry section (refined)
+   Services multi-select dropdown. Load after main.js.
+   Scoped to .enquire--refined; does not change main.js validation or submit.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var section = document.querySelector('.enquire--refined');
+  if (!section) return;
+  var ms = section.querySelector('[data-enq-ms]');
+  if (!ms) return;
+
+  var value = ms.querySelector('[data-enq-ms-value]');
+  var count = ms.querySelector('[data-enq-ms-count]');
+  var boxes = ms.querySelectorAll('input[type="checkbox"]');
+  var placeholder = value.getAttribute('data-placeholder');
+
+  function update() {
+    var picked = [];
+    boxes.forEach(function (b) {
+      if (b.checked) picked.push(b.closest('.enq-ms__opt').querySelector('.enq-ms__label').textContent);
+    });
+    value.textContent = picked.length ? picked.join(', ') : placeholder;
+    ms.classList.toggle('has-value', picked.length > 0);
+    count.hidden = picked.length < 2;
+    count.textContent = picked.length;
+  }
+
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  ms.querySelector('[data-enq-ms-clear]').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+  ms.querySelector('[data-enq-ms-done]').addEventListener('click', function () {
+    ms.open = false;
+    ms.querySelector('summary').focus();
+  });
+
+  /* Close on outside click or Escape */
+  document.addEventListener('click', function (e) { if (ms.open && !ms.contains(e.target)) ms.open = false; });
+  ms.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && ms.open) { ms.open = false; ms.querySelector('summary').focus(); }
+  });
+
+  /* main.js calls form.reset() for "Send another enquiry" */
+  var form = section.querySelector('#enquiry-form');
+  if (form) form.addEventListener('reset', function () { setTimeout(update, 0); });
+
+  /* "Explore Service" links elsewhere on the page pre-select a service */
+  document.querySelectorAll('a[data-service]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var box = ms.querySelector('input[value="' + link.getAttribute('data-service') + '"]');
+      if (box) { box.checked = true; update(); }
+    });
+  });
+
+  update();
+})();
